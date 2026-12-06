@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "flag-icons/css/flag-icons.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  html.dark body {
+    background-color: #020617;
+    color: #f1f5f9;
+  }
+}
+
+/* Custom styling for flag-icons to ensure crisp rendering and aspect ratio */
+.flag-card-svg {
+  background-size: contain;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Seamless light-mode adaptation for legacy dark-only module screens
+ * (Rivers, Mountains, Maritime, Deserts/Islands, Currencies, History, Science, Anatomy, SQLite).
+ * Inverts Tailwind v4's slate color tokens inside `.theme-adapt` when in light mode
+ * and keeps solid accent buttons crisp with white text.
+ */
+html:not(.dark) .theme-adapt {
+  --color-slate-950: #f1f5f9;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #020617;
+
+  /* Improve contrast for light-tinted accent text on white/slate-50 cards */
+  --color-indigo-300: #4338ca;
+  --color-indigo-400: #4f46e5;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-rose-200: #9f1239;
+  --color-rose-300: #be123c;
+  --color-rose-400: #e11d48;
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-cyan-300: #0e7490;
+  --color-cyan-400: #0891b2;
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #2563eb;
+  --color-orange-300: #c2410c;
+  --color-orange-400: #ea580c;
+  --color-purple-300: #6d28d9;
+  --color-purple-400: #7c3aed;
+  --color-teal-300: #0f766e;
+  --color-teal-400: #0d9488;
+  --color-violet-300: #5b21b6;
+  --color-violet-400: #6d28d9;
+
+  /* Keep deep gradient/shadow endpoints soft in light mode */
+  --color-indigo-950: #eef2ff;
+  --color-emerald-950: #ecfdf5;
+  --color-rose-950: #fff1f2;
+  --color-amber-950: #fffbeb;
+  --color-cyan-950: #ecfeff;
+  --color-blue-950: #eff6ff;
+  --color-orange-950: #fff7ed;
+  --color-purple-950: #faf5ff;
+  --color-teal-950: #f0fdfa;
+  --color-violet-950: #f5f3ff;
+}
+
+/* Text-white inside light-mode legacy screens becomes dark ink unless on a solid accent button/badge */
+html:not(.dark) .theme-adapt .text-white:not(
+  [class*="bg-indigo-600"],
+  [class*="bg-indigo-500"],
+  [class*="bg-emerald-600"],
+  [class*="bg-emerald-500"],
+  [class*="bg-rose-600"],
+  [class*="bg-rose-500"],
+  [class*="bg-amber-600"],
+  [class*="bg-amber-500"],
+  [class*="bg-cyan-600"],
+  [class*="bg-cyan-500"],
+  [class*="bg-blue-600"],
+  [class*="bg-blue-500"],
+  [class*="bg-orange-600"],
+  [class*="bg-orange-500"],
+  [class*="bg-purple-600"],
+  [class*="bg-purple-500"],
+  [class*="bg-teal-600"],
+  [class*="bg-teal-500"],
+  [class*="bg-violet-600"],
+  [class*="bg-violet-500"]
+) {
+  color: #0f172a;
+}
+
+/* Keep solid-white Next Question buttons high-contrast in light mode */
+html:not(.dark) .theme-adapt .bg-white {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+html:not(.dark) .theme-adapt .bg-white:hover {
+  background-color: #1e293b;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
